@@ -1,12 +1,9 @@
+-- Grounded in boson-condensation-state (contracts/QmoosaLaunchpadToken.sol, contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def boson_condensation_stateUnitCostWei : Nat := 100000
+def boson_condensation_stateMaxCap : Nat := 10000
+def boson_condensation_stateDecimals : Nat := 18
+inductive BosonCondensationStateErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
